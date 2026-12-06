@@ -9,6 +9,7 @@ This project uses TensorFlow and Keras to build a CNN model that classifies gray
 The model learns visual patterns from handwritten images and predicts the corresponding digit.
 
 ## Technologies Used
+
 - Python
 - TensorFlow & Keras
 - NumPy
