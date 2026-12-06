@@ -1,4 +1,11 @@
 import tensorflow as tf
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix
+)
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # Load data
 (x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
@@ -28,8 +35,21 @@ model.evaluate(x_test, y_test)
 
 import numpy as np
 
-pred = model.predict(x_test[:5])
+pred = model.predict(x_test)
 
 for i in range(5):
     print("Predicted:", np.argmax(pred[i]))
     print("Actual:", y_test[i])
+
+y_pred = np.argmax(pred, axis=1)
+
+print(classification_report(y_test, y_pred))
+
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("MNIST Confusion Matrix")
+plt.show()
